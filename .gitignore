@@ -1,0 +1,29 @@
+# dependências e build
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# segredos — nunca versionar
+.env
+.env.*
+!.env.example
+README.local.md
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Textos de normas ABNT (direitos reservados) — ficam só na máquina
+NBR_*.md
+NORMA*.md
+*.pdf
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

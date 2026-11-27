@@ -2,7 +2,10 @@
 
 Legenda: **[F]** funcional (cria, edita, salva) · **[D]** demonstração (só leitura, seed + /lib/calculo, selo "Demonstração — funcionalidade em desenvolvimento") · [ ] a fazer · [x] feito · [~] parcial
 
-Situação: **Ponto de parada 1 — aguardando aprovação do plano e do esquema.** Nenhum código escrito.
+Situação: **Ponto de parada 2 — esquema, seed e /lib/calculo prontos; aguardando aprovação.**
+Banco: projeto Supabase na nuvem (sem CLI e sem Docker nesta máquina). Migrações aplicadas pelo SQL Editor a partir de
+`supabase/.saida/migracoes_completas.sql` (gerado de `supabase/migrations`); regras de banco testadas com
+`supabase/tests/regras_sql_editor.sql` (passou, em transação desfeita no final).
 
 ---
 
@@ -176,10 +179,11 @@ O seed grava os dados e uma cópia no schema `demo_snapshot`. O botão chama `re
 ## 4. Checklist das etapas
 
 ### Etapa 0 — Base
-- [ ] Projeto, CLAUDE.md, PLANO.md, README
-- [ ] Migrações, RLS, auditoria, retificação, views públicas
-- [ ] `/lib/calculo` + testes
-- [ ] Seed + verificação
+- [~] Projeto, CLAUDE.md, PLANO.md (README pendente)
+- [x] Migrações (10), RLS, auditoria, retificação, views públicas — aplicadas no Supabase; regras críticas testadas
+- [x] `/lib/calculo` + testes (61 testes: caso fixo do escopo, calendário, CPM, histograma, medição, 13 indicadores)
+- [x] Seed determinístico + verificação (55/55 itens; teste Vitest garante que continua aprovado)
+- [ ] Carga do seed no Supabase (`npm run seed`) — aguardando `.env.local`
 
 ### Etapa 1 — Núcleo [F] + todas as telas [D]
 - [ ] A1 Login e perfis [F]
@@ -196,4 +200,7 @@ O seed grava os dados e uma cópia no schema `demo_snapshot`. O botão chama `re
 ### Fase 2 — área do síndico, perfil contratada, formulários na página do morador, notificações (fora de hoje)
 
 ## 5. Ficou de fora / pendências
-- (nada ainda)
+- Anexo A da NBR 14037: catálogo com 40 documentos (os aplicáveis a condomínio residencial, alguns agrupados), não os ~58 da tabela.
+- Validação local das migrações (`supabase/tests/validar_migracoes.sh`) exige Docker, que não subiu nesta máquina; a validação foi feita no Supabase.
+- Dependências não aprovadas: CLI do Supabase, `tsx` e `qrcode`. Seed roda com o TypeScript nativo do Node; QR Code terá gerador próprio (A7).
+- Data de corte do status, SPI e CPI = última medição fechada (out/2026); data de status 25/11/2026 vale para documentos, ASO e avisos.

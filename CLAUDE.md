@@ -65,4 +65,15 @@ Variáveis: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABA
 - Caso fixo de teste (tolerância 0,01): ver escopo, seção "Caso de teste dos cálculos".
 
 ## Comandos
-(preenchidos quando o projeto for criado)
+- `npm test` — Vitest (/lib/calculo + verificação do seed).
+- `npm run typecheck` — TypeScript.
+- `npm run seed:verificar` — gera o conjunto fictício em memória e o relatório `supabase/seed/.saida/relatorio.md` (sem banco).
+- `npm run seed` — carrega a demonstração no Supabase (lê `.env.local`; exige `NEXT_PUBLIC_MODO_DEMO=true`; grava senhas em `README.local.md`).
+- Migrações: sem CLI do Supabase. Gere `supabase/.saida/migracoes_completas.sql` (concatenação em transação) e cole no SQL Editor.
+  Regras de banco: `supabase/tests/regras_sql_editor.sql` (roda em transação e desfaz).
+- `npm run dev` / `npm run build` — Next.js.
+
+## Notas de implementação
+- Datas como 'AAAA-MM-DD' em UTC; meses 'AAAA-MM'. "Hoje" do condomínio = `app.hoje(condominio_id)` (data de status na demo).
+- Imports relativos com extensão `.ts` (o seed roda com `node --experimental-strip-types`). Sem `enum`/namespaces em TS.
+- Etapa da obra só muda por `avancar_etapa()`; situação só por avançar/suspender/retomar. Registros fechados só por `retificar()`.

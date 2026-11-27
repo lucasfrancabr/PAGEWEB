@@ -27,3 +27,5 @@ NORMA*.md
 Thumbs.db
 desktop.ini
 .vscode/
+supabase/.saida/
+supabase/seed/.saida/
